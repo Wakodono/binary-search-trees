@@ -37,21 +37,31 @@ export function Tree(arr) {
     return {
         root: buildTree(arr),
         includes: function includes (num) {
-            if (num === this.root.data) {
-                return true;
+            let currentNode = this.root
+            let included = false
+
+            if (num === currentNode.data) {
+                included = true;
+                return included
             }
 
-            if (num < this.root.data) {
-                if (num === this.root.hidari.data) {
-                    return true;
+            // check that the current node's data property is the target value
+            // IF the value is smaller we move current node to the left
+            // IF the value is larger we move the current node to the right
+            // IF we find the value we change included to true and return it
+            // IF we find null we change included to false and return it
+
+            // Keep doing that until while the current node's data value !== num AND !== null
+
+            while (currentNode.data !== num && currentNode.data !== null) {
+                if (currentNode.data === num) {
+                    included = true;
+                    return included
+                } else if (num > currentNode.data) {
+                    currentNode = currentNode.hidari
                 }
             }
 
-            if (num > this.root.data) {
-                if (num === this.root.migi.data) {
-                    return true;
-                }
-            }
         }
     }
 }
