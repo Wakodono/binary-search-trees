@@ -45,22 +45,32 @@ export function Tree(arr) {
                 return included
             }
 
-            // check that the current node's data property is the target value
-            // IF the value is smaller we move current node to the left
-            // IF the value is larger we move the current node to the right
+            // check that the current node's data property is the target value ✅
+            // IF the value is smaller we move current node to the left ✅
+            // IF the value is larger we move the current node to the right ✅
             // IF we find the value we change included to true and return it
             // IF we find null we change included to false and return it
 
             // Keep doing that until while the current node's data value !== num AND !== null
 
             while (currentNode.data !== num && currentNode.data !== null) {
-                if (currentNode.data === num) {
-                    included = true;
-                    return included
-                } else if (num > currentNode.data) {
+                console.log(currentNode)
+                
+                if (num > currentNode.data) {
+                    currentNode = currentNode.migi
+                }
+                
+                if (num < currentNode.data) {
                     currentNode = currentNode.hidari
                 }
+
             }
+
+            if (currentNode.data === num) {
+                included = true
+            }
+
+            return included
 
         }
     }
