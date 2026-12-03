@@ -68,6 +68,12 @@ export function Tree(arr) {
             }
 
             return included
+        },
+
+        // accepts a value and inserts a new node with that value into the tree
+        // Start from the root node and compare the key with the current node's value.
+        insert: function insert (num) {
+            if (this.includes(num)) return this.root
         }
     }
 }
