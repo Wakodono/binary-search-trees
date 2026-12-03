@@ -93,7 +93,9 @@ export function Tree(arr) {
                     currentNode = currentNode.migi
                 }
             }
-        }
+        },
+
+        deleteItem: function deleteItem (num) {}
 
     }
 }

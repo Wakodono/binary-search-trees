@@ -127,3 +127,15 @@ describe('insert', () => {
         expect(tree.includes(6)).toBe(true)
     })
 })
+
+describe('delete', () => {
+    let arr;
+
+    beforeEach(() => {
+        arr = [1, 7, 4]
+    })
+
+    test('delete method exists', () => {
+        expect(Tree(arr).deleteItem).toBeDefined()
+    })
+})
