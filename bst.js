@@ -73,7 +73,27 @@ export function Tree(arr) {
         // accepts a value and inserts a new node with that value into the tree
         // Start from the root node and compare the key with the current node's value.
         insert: function insert (num) {
+            let currentNode = this.root
             if (this.includes(num)) return this.root
+
+            while (currentNode) {
+                if (num < currentNode.data) {
+                    if (currentNode.hidari === null) {
+                        currentNode.hidari = Node(num)
+                        return
+                    }
+                    currentNode = currentNode.hidari
+                }
+
+                if (num > currentNode.data) {
+                    if (currentNode.migi === null) {
+                        currentNode.migi = Node(num)
+                        return
+                    }
+                    currentNode = currentNode.migi
+                }
+            }
         }
+
     }
 }
