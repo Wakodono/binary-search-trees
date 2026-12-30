@@ -46,8 +46,6 @@ export function Tree(arr) {
                 return included
             }
 
-            // Keep doing that until while the current node's data value !== num AND !== null
-
             while (currentNode.data !== num && currentNode.data !== null) {
                 if (currentNode.data > num) {
                     currentNode = currentNode.hidari
@@ -70,8 +68,6 @@ export function Tree(arr) {
             return included
         },
 
-        // accepts a value and inserts a new node with that value into the tree
-        // Start from the root node and compare the key with the current node's value.
         insert: function insert (num) {
             let currentNode = this.root
             if (this.includes(num)) return this.root
@@ -95,7 +91,31 @@ export function Tree(arr) {
             }
         },
 
-        deleteItem: function deleteItem (num) {}
+        deleteItem: function deleteItem (num) {
+            let currentNode = this.root
+            let pointerToParentNode
+
+            while (currentNode) {
+                if (num < currentNode.data) {
+                    pointerToParentNode = currentNode
+                    console.log("THIS IS THE FIRST IF WHERE THE PARENT NODE POINTER SHOULD BE 4", pointerToParentNode)
+                    currentNode = currentNode.hidari
+                }
+
+                if (num > currentNode.data) {
+                    pointerToParentNode = currentNode.migi
+
+                    currentNode = currentNode.migi
+                }
+
+                if (currentNode.data === num) {
+                    pointerToParentNode.hidari = null
+                    console.log("THE SLOT THAT HOLDS 1 SHOULD BE NULL", pointerToParentNode.hidari)
+                    console.log("THE NEW PARENT NODE", pointerToParentNode)
+                    return
+                }
+            }
+        }
 
     }
 }

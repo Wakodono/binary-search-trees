@@ -101,7 +101,7 @@ describe('insert', () => {
         expect(Tree(arr).insert).toBeDefined()
     })
 
-    test('do nothing for duplicate for duplicate values', () => {
+    test('do nothing for duplicate values', () => {
         expect(Tree(arr).insert(4)).toEqual({
             data: 4,
             hidari: 1,
@@ -137,5 +137,14 @@ describe('delete', () => {
 
     test('delete method exists', () => {
         expect(Tree(arr).deleteItem).toBeDefined()
+    })
+
+    test('removes target node', () => {
+        const tree = Tree(arr)
+
+        tree.deleteItem(1)
+
+        expect(tree.includes(1)).toBe(false)
+        expect(tree.includes(4)).toBe(true)
     })
 })
