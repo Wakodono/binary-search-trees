@@ -111,8 +111,23 @@ export function Tree(arr) {
                 }
 
                 if (currentNode.data === num) {
-                    pointerToParentNode[directionStepped] = null
                     console.log("WHICH DIRECTION DID WE STEP IN?", directionStepped)
+
+                    // leaf case where both child nodes are null
+                    if (currentNode.migi === null && currentNode.hidari === null) {
+                        pointerToParentNode[directionStepped] = null
+                    }
+
+                    // case where left child is null
+                    if (currentNode.hidari === null) {
+                        pointerToParentNode[directionStepped] = currentNode.migi
+                    }
+
+                    // case where right child is null
+                    if (currentNode.migi === null) {
+                        pointerToParentNode[directionStepped] = currentNode.hidari
+                    }
+                    
                     return
                 }
             }

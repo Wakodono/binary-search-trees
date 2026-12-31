@@ -157,4 +157,26 @@ describe('delete', () => {
         expect(tree.includes(4)).toBe(true)
         expect(tree.includes(7)).toBe(false)
     })
+
+    test('smaller child node of deleted item should survive', () => {
+        const tree = Tree(arr)
+        
+        tree.insert(6)
+        tree.deleteItem(7)
+
+        expect(tree.includes(6)).toBe(true)
+        expect(tree.includes(7)).toBe(false)
+    })
+
+    test('larger child node of deleted item should survive', () => {
+        const tree = Tree(arr)
+        
+        tree.insert(8)
+        tree.deleteItem(7)
+
+        expect(tree.includes(8)).toBe(true)
+        expect(tree.includes(7)).toBe(false)
+    })
+
+
 })
