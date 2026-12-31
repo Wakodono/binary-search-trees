@@ -94,24 +94,25 @@ export function Tree(arr) {
         deleteItem: function deleteItem (num) {
             let currentNode = this.root
             let pointerToParentNode
+            let directionStepped
 
             while (currentNode) {
                 if (num < currentNode.data) {
+                    directionStepped = "hidari"
                     pointerToParentNode = currentNode
-                    console.log("THIS IS THE FIRST IF WHERE THE PARENT NODE POINTER SHOULD BE 4", pointerToParentNode)
                     currentNode = currentNode.hidari
                 }
-
+                
                 if (num > currentNode.data) {
-                    pointerToParentNode = currentNode.migi
-
+                    directionStepped = "migi"
+                    pointerToParentNode = currentNode
+                    
                     currentNode = currentNode.migi
                 }
 
                 if (currentNode.data === num) {
-                    pointerToParentNode.hidari = null
-                    console.log("THE SLOT THAT HOLDS 1 SHOULD BE NULL", pointerToParentNode.hidari)
-                    console.log("THE NEW PARENT NODE", pointerToParentNode)
+                    pointerToParentNode[directionStepped] = null
+                    console.log("WHICH DIRECTION DID WE STEP IN?", directionStepped)
                     return
                 }
             }

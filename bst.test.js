@@ -139,12 +139,22 @@ describe('delete', () => {
         expect(Tree(arr).deleteItem).toBeDefined()
     })
 
-    test('removes target node', () => {
+    test('removes a smaller target node', () => {
         const tree = Tree(arr)
 
         tree.deleteItem(1)
 
         expect(tree.includes(1)).toBe(false)
+        expect(tree.includes(7)).toBe(true)
         expect(tree.includes(4)).toBe(true)
+    })
+
+    test('removes a bigger target node', () => {
+        const tree = Tree(arr)
+
+        tree.deleteItem(7)
+
+        expect(tree.includes(4)).toBe(true)
+        expect(tree.includes(7)).toBe(false)
     })
 })
